@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tourism-web-neon.vercel.app" }],
+      "destination": "https://www.masterlankatravels.com/:path*",
+      "permanent": true
+    }
+  ]
+}

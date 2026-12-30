@@ -1,17 +1,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const configuredSite = process.env.PUBLIC_SITE_URL
-  ?? process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ?? process.env.VERCEL_URL;
-const siteUrl = configuredSite
-  ? (configuredSite.startsWith('http') ? configuredSite : `https://${configuredSite}`)
-  : undefined;
+// Always the public domain. Never derive this from VERCEL_* variables: they resolve
+// to the *.vercel.app host, which makes Google index the site under "Vercel".
+const siteUrl = 'https://www.masterlankatravels.com';
 
 export default defineConfig({
-  ...(siteUrl ? { site: siteUrl } : {}),
+  site: siteUrl,
   output: 'static',
-  integrations: siteUrl ? [sitemap()] : [],
+  integrations: [sitemap()],
   trailingSlash: 'always',
   devToolbar: {
     enabled: false,

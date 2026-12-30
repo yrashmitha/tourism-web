@@ -5,6 +5,26 @@ export const site = {
   whatsappNumber: '',
 };
 
+// Search result titles and descriptions. Kept separate from the on-page headlines.
+export const seo = {
+  ja: {
+    home: { title: `${site.name} | 日本人スタッフ同行のスリランカ旅行`, description: '海岸、高原、歴史ある街をめぐるスリランカ旅行。日本人スタッフが同行してご案内します。日程に合わせた旅の相談はWhatsAppへ。' },
+    packages: { title: `スリランカ旅行のパッケージ | ${site.name}`, description: '海岸、高原、歴史ある街をめぐるスリランカ旅行のパッケージ。日数や興味に合わせて、Master Lanka Travelsにご相談ください。' },
+    gallery: { title: `スリランカの風景ギャラリー | ${site.name}`, description: 'シーギリヤ、エッラ、ゴール、ヤーラなど、スリランカの海、高原、遺跡の風景をMaster Lanka Travelsのギャラリーでご覧ください。' },
+    services: { title: `スリランカ旅行のサービス | ${site.name}`, description: '旅程、ガイド、移動、宿泊、チケットまで。スリランカ旅行の細かなことをMaster Lanka Travelsにご相談ください。' },
+    about: { title: `私たちについて | ${site.name}`, description: 'スリランカ・ラーガマの旅行会社Master Lanka Travels。日本人スタッフが旅に同行し、ご案内します。' },
+    contact: { title: `お問い合わせ | ${site.name}`, description: 'スリランカ旅行のご相談はMaster Lanka Travelsへ。行きたい場所や旅の時期をWhatsAppでお聞かせください。' },
+  },
+  en: {
+    home: { title: `${site.name} | Sri Lanka Tours with a Japanese Guide`, description: 'Explore Sri Lanka’s coast, highlands and historic sites with Master Lanka Travels. A Japanese team member accompanies and guides guests; ask about your dates on WhatsApp.' },
+    packages: { title: `Sri Lanka Tour Packages | ${site.name}`, description: 'Sri Lanka tour packages across the coast, tea country and historic cities. Tell Master Lanka Travels your dates and interests to shape your trip.' },
+    gallery: { title: `Sri Lanka Photo Gallery | ${site.name}`, description: 'See Sigiriya, Ella, Galle, Yala and more of Sri Lanka’s coast, highlands and heritage sites in the Master Lanka Travels gallery.' },
+    services: { title: `Sri Lanka Travel Services | ${site.name}`, description: 'Itinerary, guiding, transport, stays and tickets. Talk through the details of your Sri Lanka trip with Master Lanka Travels.' },
+    about: { title: `About Us | ${site.name}`, description: 'Master Lanka Travels is a travel agency in Ragama, Sri Lanka. A Japanese team member travels with guests and guides them.' },
+    contact: { title: `Contact Us | ${site.name}`, description: 'Contact Master Lanka Travels in Ragama, Sri Lanka. Tell us where you want to go and when you hope to travel, on WhatsApp.' },
+  },
+} as const;
+
 export function whatsappUrl(language: 'ja' | 'en', message?: string) {
   const copy = message ?? (language === 'ja'
     ? 'こんにちは。スリランカ旅行について相談したいです。'

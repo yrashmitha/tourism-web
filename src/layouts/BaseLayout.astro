@@ -1,13 +1,10 @@
 ---
-import { copy, pagePath, site, type Language, type PageKey, whatsappUrl } from '../data/site';
+import { copy, pagePath, seo, site, type Language, type PageKey, whatsappUrl } from '../data/site';
 import '../styles/global.css';
 const { lang = 'ja', page = 'home', title } = Astro.props as { lang?: Language; page?: PageKey; title?: string };
 const t = copy[lang];
-const homeSeo = lang === 'ja'
-  ? { title: `日本人スタッフ同行のスリランカ旅行 | ${site.name}`, description: '海岸、高原、歴史ある街をめぐるスリランカ旅行。日本人スタッフが同行してご案内します。日程に合わせた旅の相談はWhatsAppへ。' }
-  : { title: `Sri Lanka Tours with a Japanese Team Member | ${site.name}`, description: 'Explore Sri Lanka’s coast, highlands and historic sites with Master Lanka Travels. A Japanese team member accompanies and guides guests; ask about your dates on WhatsApp.' };
-const titleText = title ?? (page === 'home' ? homeSeo.title : `${t.pages[page].title} | ${site.name}`);
-const descriptionText = page === 'home' ? homeSeo.description : t.pages[page].subtitle.replaceAll('\n', ' ');
+const titleText = title ?? seo[lang][page].title;
+const descriptionText = seo[lang][page].description;
 const canonicalUrl = Astro.site ? new URL(pagePath(lang, page), Astro.site).href : undefined;
 const japaneseUrl = Astro.site ? new URL(pagePath('ja', page), Astro.site).href : undefined;
 const englishUrl = Astro.site ? new URL(pagePath('en', page), Astro.site).href : undefined;
@@ -24,6 +21,14 @@ const businessSchema = Astro.site ? {
     addressCountry: 'LK',
   },
 } : undefined;
+// Google reads the site name in search results from WebSite data on the root home page.
+const websiteSchema = Astro.site && page === 'home' ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  alternateName: 'masterlankatravels.com',
+  url: new URL('/', Astro.site).href,
+} : undefined;
 const switchLanguage = lang === 'ja' ? 'en' : 'ja';
 const switchText = lang === 'ja' ? 'EN' : '日本語';
 const whatsapp = whatsappUrl(lang);
@@ -39,6 +44,7 @@ const whatsapp = whatsappUrl(lang);
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {japaneseUrl && <link rel="alternate" hreflang="ja" href={japaneseUrl} />}
     {englishUrl && <link rel="alternate" hreflang="en" href={englishUrl} />}
+    {englishUrl && <link rel="alternate" hreflang="x-default" href={englishUrl} />}
     <meta property="og:title" content={titleText} />
     <meta property="og:description" content={descriptionText} />
     <meta property="og:type" content="website" />
@@ -53,6 +59,7 @@ const whatsapp = whatsappUrl(lang);
     {socialImage && <meta name="twitter:image" content={socialImage} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{titleText}</title>
+    {websiteSchema && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}
     {businessSchema && <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
